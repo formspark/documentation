@@ -1,0 +1,24 @@
+import { describe, it } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { DIST } from "./built.js";
+
+// RFC 9116: the build must ship the file VitePress copies from docs/public, so
+// researchers reach a contact without guessing. Move Expires before it lapses.
+describe("built security.txt", () => {
+  const text = readFileSync(join(DIST, ".well-known", "security.txt"), "utf8");
+
+  it("names a contact and the canonical URL", () => {
+    assert.match(text, /^Contact: mailto:support@formspark\.io$/m);
+    assert.match(
+      text,
+      /^Canonical: https:\/\/documentation\.formspark\.io\/\.well-known\/security\.txt$/m,
+    );
+  });
+
+  it("has not expired", () => {
+    const expires = text.match(/^Expires: (.+)$/m)?.[1];
+    assert.ok(expires && Date.parse(expires) > Date.now(), expires);
+  });
+});
