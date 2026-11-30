@@ -21,7 +21,6 @@ export function parsePage(source) {
   return { frontmatter, body: match ? source.slice(match[0].length) : source };
 }
 
-// Every documentation page, by its path relative to docs/.
 export function readPages() {
   return readdirSync(DOCS_DIR, { recursive: true })
     .filter((file) => file.endsWith(".md") && !ASSET_DIRECTORY.test(file))

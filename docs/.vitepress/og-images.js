@@ -28,7 +28,6 @@ const element = (type, style, children) => ({
   props: { style, children },
 });
 
-// A branded card with the page's sidebar group above its title.
 function card({ section, title }) {
   return element(
     "div",
