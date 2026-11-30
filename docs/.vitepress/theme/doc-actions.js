@@ -1,6 +1,3 @@
-// The address of a page's Markdown copy and the prompt that hands the page to
-// a coding agent, for the DocActions buttons.
-
 import { SITE_URL } from "../urls.js";
 
 const PRODUCT = "Formspark";

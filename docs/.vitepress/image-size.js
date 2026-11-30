@@ -35,7 +35,6 @@ function jpegSize(bytes) {
   return undefined;
 }
 
-// The intrinsic size of a PNG or JPEG file, or undefined for another format.
 export function imageSize(path) {
   const bytes = readFileSync(path);
   if (bytes.subarray(0, 8).toString("hex") === PNG_SIGNATURE)

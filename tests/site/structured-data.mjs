@@ -4,7 +4,6 @@ import { readPages } from "../../docs/.vitepress/pages.js";
 import { pageUrl } from "../../docs/.vitepress/urls.js";
 import { builtHead } from "./built.js";
 
-// Every URL a crawler reads from the graph, which must stand on its own.
 function urls(node) {
   if (Array.isArray(node)) return node.flatMap(urls);
   if (!node || typeof node !== "object") return [];

@@ -24,7 +24,6 @@ function sourceFor(pathname) {
   return `public${pathname}`;
 }
 
-// The files agents read first. Each must link only to addresses that exist.
 for (const file of ["llms.txt", "skills/formspark/SKILL.md"]) {
   describe(file, () => {
     const text = readFileSync(new URL(`public/${file}`, DOCS), "utf8");
