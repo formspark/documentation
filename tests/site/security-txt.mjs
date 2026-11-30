@@ -21,4 +21,15 @@ describe("built security.txt", () => {
     const expires = text.match(/^Expires: (.+)$/m)?.[1];
     assert.ok(expires && Date.parse(expires) > Date.now(), expires);
   });
+
+  it("declares the language used for reports", () => {
+    assert.match(text, /^Preferred-Languages: en$/m);
+  });
+
+  it("ships the complete public contact file", () => {
+    const source = readFileSync("docs/public/.well-known/security.txt", "utf8");
+
+    assert.equal(text, source);
+    assert.ok(text.endsWith("\n"));
+  });
 });
