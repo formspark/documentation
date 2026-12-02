@@ -82,12 +82,13 @@ Check out our official React hooks: [use-formspark](https://github.com/formspark
 :::
 
 ```jsx
-import React, { useState } from "react";
+// pages/contact.jsx
+import { useState } from "react";
 import { useFormspark } from "@formspark/use-formspark";
 
 const FORMSPARK_FORM_ID = "your-form-id";
 
-function ContactPage() {
+export default function ContactPage() {
   const [submit, submitting] = useFormspark({
     formId: FORMSPARK_FORM_ID,
   });
@@ -109,18 +110,17 @@ function ContactPage() {
     </form>
   );
 }
-
-export default ContactPage;
 ```
 
 ## Pages Router (Fetch)
 
 ```jsx
-import React, { useState } from "react";
+// pages/contact.jsx
+import { useState } from "react";
 
 const FORMSPARK_ACTION_URL = "https://submit-form.com/your-form-id";
 
-function ContactPage() {
+export default function ContactPage() {
   const [message, setMessage] = useState("");
 
   const onSubmit = async (e) => {
@@ -145,6 +145,4 @@ function ContactPage() {
     </form>
   );
 }
-
-export default ContactPage;
 ```
