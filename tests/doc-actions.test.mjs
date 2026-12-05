@@ -1,35 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { readPages } from "../docs/.vitepress/pages.js";
-import { markdownUrl } from "../docs/.vitepress/urls.js";
-import {
-  agentPrompt,
-  markdownPathFor,
-  markdownUrlFor,
-} from "../docs/.vitepress/theme/doc-actions.js";
-
-describe("markdownUrlFor", () => {
-  it("addresses a page's copy at its source path", () => {
-    assert.equal(
-      markdownUrlFor("setup/spam-protection.md"),
-      "https://documentation.formspark.io/setup/spam-protection.md",
-    );
-  });
-
-  it("addresses a directory index at its index.md", () => {
-    assert.equal(markdownPathFor("setup/index.md"), "/setup/index.md");
-    assert.equal(
-      markdownUrlFor("index.md"),
-      "https://documentation.formspark.io/index.md",
-    );
-  });
-
-  it("agrees with the address the build writes each copy at", () => {
-    for (const { relativePath } of readPages()) {
-      assert.equal(markdownUrlFor(relativePath), markdownUrl(relativePath));
-    }
-  });
-});
+import { agentPrompt } from "../docs/.vitepress/theme/doc-actions.js";
 
 describe("agentPrompt", () => {
   it("names the page, its Markdown copy and the skill", () => {

@@ -1,8 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { DOCS_DIR } from "./pages.js";
-
-export const PUBLIC_DIR = join(DOCS_DIR, "public");
+import { PUBLIC_DIR } from "./pages.js";
 
 // A path on this site, not a protocol-relative address on another host.
 const SITE_PATH = /^\/(?!\/)/;

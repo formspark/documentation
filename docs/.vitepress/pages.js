@@ -7,6 +7,7 @@ const FRONTMATTER_FIELD = /^([\w-]+):\s*(.*)$/;
 const ASSET_DIRECTORY = /^(\.vitepress|public)\//;
 
 export const DOCS_DIR = fileURLToPath(new URL("..", import.meta.url));
+export const PUBLIC_DIR = join(DOCS_DIR, "public");
 
 // Splits a page into its frontmatter and body. Pages keep their frontmatter
 // to flat `key: value` lines, with strings that need quoting in double quotes.

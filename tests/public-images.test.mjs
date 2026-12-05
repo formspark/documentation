@@ -2,7 +2,8 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, statSync } from "node:fs";
 import { extname, join, relative } from "node:path";
-import { imageSize, PUBLIC_DIR } from "../docs/.vitepress/image-size.js";
+import { imageSize } from "../docs/.vitepress/image-size.js";
+import { PUBLIC_DIR } from "../docs/.vitepress/pages.js";
 
 const RASTER = new Set([".png", ".jpg", ".jpeg", ".webp", ".gif"]);
 // The content column is about 690px wide, so 2x covers a sharp screen. A

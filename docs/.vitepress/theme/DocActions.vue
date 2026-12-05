@@ -1,7 +1,8 @@
 <script setup>
 import { useData } from "vitepress";
 import { computed, onBeforeUnmount, onMounted, ref, useId, watch } from "vue";
-import { agentPrompt, markdownPathFor, markdownUrlFor } from "./doc-actions";
+import { markdownPath, markdownUrl } from "../urls.js";
+import { agentPrompt } from "./doc-actions";
 
 // Copies the page's Markdown copy, or a prompt that points a coding agent at
 // it, from a split button at the top of the page. The arrow half is a plain
@@ -11,7 +12,7 @@ import { agentPrompt, markdownPathFor, markdownUrlFor } from "./doc-actions";
 const FEEDBACK_MS = 2000;
 
 const { page, frontmatter } = useData();
-const markdownPath = computed(() => markdownPathFor(page.value.relativePath));
+const copyPath = computed(() => markdownPath(page.value.relativePath));
 // The title VitePress resolved for the page, from its frontmatter or else its
 // first heading.
 const title = computed(() => page.value.title || frontmatter.value.title);
@@ -55,7 +56,7 @@ function label(key, copiedLabel) {
 }
 
 async function markdownBlob() {
-  const response = await fetch(markdownPath.value);
+  const response = await fetch(copyPath.value);
   if (!response.ok) throw new Error(`${response.status} ${response.url}`);
   return new Blob([await response.text()], { type: "text/plain" });
 }
@@ -82,7 +83,7 @@ async function copyMarkdown() {
 async function copyPrompt() {
   try {
     await navigator.clipboard.writeText(
-      agentPrompt(title.value, markdownUrlFor(page.value.relativePath)),
+      agentPrompt(title.value, markdownUrl(page.value.relativePath)),
     );
     announce("Copied the prompt for agents", "prompt");
   } catch {
@@ -160,7 +161,7 @@ onBeforeUnmount(() => {
         </button>
         <a
           class="item"
-          :href="markdownPath"
+          :href="copyPath"
           target="_blank"
           rel="noopener"
           @click="close()"
