@@ -2,6 +2,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { PUBLIC_DIR } from "../../docs/.vitepress/pages.js";
 import { DIST } from "./built.js";
 
 // RFC 9116: the build must ship the file VitePress copies from docs/public, so
@@ -27,8 +28,10 @@ describe("built security.txt", () => {
   });
 
   it("ships the complete public contact file", () => {
-    const source = readFileSync("docs/public/.well-known/security.txt", "utf8");
-
+    const source = readFileSync(
+      join(PUBLIC_DIR, ".well-known", "security.txt"),
+      "utf8",
+    );
     assert.equal(text, source);
     assert.ok(text.endsWith("\n"));
   });

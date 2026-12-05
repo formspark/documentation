@@ -64,6 +64,11 @@ describe("imageSize", () => {
     });
   });
 
+  it("measures no JPEG without a frame header", () => {
+    const truncated = jpeg(1114, 567).subarray(0, 13);
+    assert.equal(imageSize(file("cut.jpeg", truncated)), undefined);
+  });
+
   it("measures no other format", () => {
     assert.equal(imageSize(file("art.svg", "<svg></svg>")), undefined);
   });
