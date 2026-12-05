@@ -2,6 +2,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import {
   linkPath,
+  markdownPath,
   markdownUrl,
   ogImagePath,
   pagePath,
@@ -36,6 +37,24 @@ describe("linkPath", () => {
   it("keeps a directory link as it is", () => {
     assert.equal(linkPath("/setup/"), "/setup/");
     assert.equal(linkPath("/"), "/");
+  });
+});
+
+describe("markdownPath", () => {
+  it("serves a copy at its source path", () => {
+    assert.equal(
+      markdownPath("setup/spam-protection.md"),
+      "/setup/spam-protection.md",
+    );
+  });
+
+  it("serves a directory index's copy at its index.md", () => {
+    assert.equal(markdownPath("index.md"), "/index.md");
+    assert.equal(markdownPath("setup/index.md"), "/setup/index.md");
+  });
+
+  it("percent-encodes characters a URL path cannot hold", () => {
+    assert.equal(markdownPath("api/{id} form.md"), "/api/%7Bid%7D%20form.md");
   });
 });
 

@@ -17,7 +17,13 @@ export const pageUrl = (relativePath) => SITE_URL + pagePath(relativePath);
 // .html suffix that VitePress adds when it renders them.
 export const linkPath = (link) => (link.endsWith("/") ? link : `${link}.html`);
 
-export const markdownUrl = (relativePath) => `${SITE_URL}/${relativePath}`;
+// The site path of a page's Markdown copy: its source path, so a directory
+// index is its index.md. Characters a URL path cannot hold as they are, such
+// as braces, are percent-encoded.
+export const markdownPath = (relativePath) => encodeURI(`/${relativePath}`);
+
+export const markdownUrl = (relativePath) =>
+  SITE_URL + markdownPath(relativePath);
 
 export const ogImagePath = (relativePath) =>
   `/og/${relativePath.replace(MARKDOWN_EXTENSION, ".png")}`;
