@@ -24,7 +24,7 @@ On free workspaces, Formspark answers at most one check every 15 minutes. Checks
 
 ## Waiting runs in Zap history
 
-When Formspark asks Zapier to try again, the run appears in [Zap history](https://help.zapier.com/hc/en-us/articles/20505304170637-Review-Zap-run-statuses) as waiting or scheduled rather than as an error. Nothing has gone wrong and there is nothing to fix: Zapier picks the run back up once the wait is over.
+When Formspark asks Zapier to try again, the run of a Classic Zap appears in [Zap history](https://help.zapier.com/hc/en-us/articles/20505304170637-Review-run-statuses-in-Classic-Zaps) as waiting or scheduled rather than as an error. Nothing has gone wrong and there is nothing to fix: Zapier picks the run back up once the wait is over.
 
 ::: tip
 No submission is lost while a check is waiting. Submissions that arrive during the wait are still there for the next check, so the only difference on a free workspace is how soon your Zap sees them, never whether it sees them.

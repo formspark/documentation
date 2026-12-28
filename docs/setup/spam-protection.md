@@ -11,7 +11,7 @@ Every form falls victim to spambots at some point, and how you handle them can a
 Formspark offers the following solutions to prevent spam:
 
 - [Botpoison](https://botpoison.com/) integration
-- [reCAPTCHA](https://www.google.com/recaptcha/about/) integration
+- [reCAPTCHA](https://cloud.google.com/security/products/recaptcha) integration
 - [hCaptcha](https://www.hcaptcha.com/) integration
 - [Turnstile](https://www.cloudflare.com/products/turnstile/) integration
 - Custom spam words
@@ -43,15 +43,15 @@ Your visitor sees an error for a rejected submission. A plain HTML form shows th
 
 ## Which should I pick?
 
-| Provider                                                    | Visitor experience | Pricing     | Strength |
-| ----------------------------------------------------------- | ------------------ | ----------- | -------- |
-| [Botpoison](https://botpoison.com/)                         | Invisible          | Free / paid | Strong   |
-| [Turnstile](https://www.cloudflare.com/products/turnstile/) | Invisible          | Free        | Strong   |
-| [hCaptcha](https://www.hcaptcha.com/)                       | Checkbox           | Free        | Strong   |
-| [reCAPTCHA](https://www.google.com/recaptcha/about/)        | Checkbox           | Free        | Strong   |
-| Custom spam words                                           | Invisible          | Included    | Low      |
-| Allowed domains                                             | Invisible          | Included    | Low      |
-| Honeypot                                                    | Invisible          | Included    | Low      |
+| Provider                                                          | Visitor experience | Pricing     | Strength |
+| ----------------------------------------------------------------- | ------------------ | ----------- | -------- |
+| [Botpoison](https://botpoison.com/)                               | Invisible          | Free / paid | Strong   |
+| [Turnstile](https://www.cloudflare.com/products/turnstile/)       | Invisible          | Free        | Strong   |
+| [hCaptcha](https://www.hcaptcha.com/)                             | Checkbox           | Free        | Strong   |
+| [reCAPTCHA](https://cloud.google.com/security/products/recaptcha) | Checkbox           | Free        | Strong   |
+| Custom spam words                                                 | Invisible          | Included    | Low      |
+| Allowed domains                                                   | Invisible          | Included    | Low      |
+| Honeypot                                                          | Invisible          | Included    | Low      |
 
 If you're not sure, start with **Botpoison** or **Turnstile**: both are invisible to your visitors and require no interaction.
 
@@ -64,7 +64,7 @@ Formspark integrates with Botpoison, an invisible, user-friendly anti-spam solut
 1. Go to [https://botpoison.com/start/](https://botpoison.com/start/).
 2. Create a new configuration.
 3. Integrate the `public key` on your
-   website ([instructions](https://botpoison.com/documentation/getting-started/html/)).
+   website ([instructions](https://botpoison.com/documentation/challenge/getting-started/#html)).
 4. Copy the `secret key`.
 5. Open Formspark.
 6. In your form's settings, under `Spam protection`, open `Challenge` and select `Botpoison` as the `Provider`.
@@ -118,16 +118,15 @@ Formspark integrates with Google's reCAPTCHA v2 "I'm not a robot" checkbox.
 
 ### Getting started
 
-1. Go to [https://www.google.com/recaptcha/](https://www.google.com/recaptcha/).
-2. Navigate to the admin console.
-3. Create a new site.
-4. Make sure you select `reCAPTCHA v2`.
-5. Make sure you whitelist your website's domain.
-6. Integrate the `site key` on your website ([instructions](https://developers.google.com/recaptcha/docs/display)).
-7. Copy the `secret` key.
-8. Open Formspark.
-9. In your form's settings, under `Spam protection`, open `Challenge` and select `reCAPTCHA v2` as the `Provider`.
-10. Paste the `secret key` into the `reCAPTCHA v2 secret key` field.
+1. Go to the [reCAPTCHA admin console](https://www.google.com/recaptcha/admin).
+2. Create a new site.
+3. Make sure you select `reCAPTCHA v2`.
+4. Make sure you whitelist your website's domain.
+5. Integrate the `site key` on your website ([instructions](https://developers.google.com/recaptcha/docs/display)).
+6. Copy the `secret` key.
+7. Open Formspark.
+8. In your form's settings, under `Spam protection`, open `Challenge` and select `reCAPTCHA v2` as the `Provider`.
+9. Paste the `secret key` into the `reCAPTCHA v2 secret key` field.
 
 Your form is now protected by reCAPTCHA ✔.
 
@@ -156,10 +155,6 @@ const body = {
 ### Recommended libraries
 
 - React: [react-google-recaptcha](https://github.com/dozoisch/react-google-recaptcha)
-
-### Articles
-
-- [How to enable your submit button based on reCAPTCHA results](https://technotrampoline.com/articles/how-to-enable-your-submit-button-based-on-recaptcha-results/)
 
 ## hCaptcha
 
