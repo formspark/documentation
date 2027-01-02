@@ -13,7 +13,9 @@ export default {
     if (typeof window !== "undefined" && import.meta.env.PROD) {
       Sentry.init({
         app,
-        dsn: "https://d0d1620e3b0e46d2b84cb7a1ce25011a@o456819.ingest.sentry.io/5450322",
+        // Formspark's destination in Calmdots, which takes errors from this
+        // SDK. The site's Content-Security-Policy has to allow the host.
+        dsn: "https://8dcdeb767cc2ee39c47fcb94ae735eee@app.calmdots.com/errors/1",
         sendDefaultPii: false,
         beforeSend: sanitizeSentryEvent,
         beforeBreadcrumb: () => null,
