@@ -25,6 +25,23 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Build for production
         run: pnpm build
+        env:
+          SOURCE_MAPS: "true"
+      # Without them an error shows the built files. The checksum pins a script
+      # that runs on the build, so read a new version before changing it. Any
+      # failure leaves the site deployable, and no map reaches the bucket.
+      - name: Send the source maps to Calmdots
+        env:
+          CALMDOTS_UPLOAD_TOKEN: ${{ secrets.CALMDOTS_UPLOAD_TOKEN }}
+        run: |
+          trap 'find docs/.vitepress/dist -name "*.map" -delete' EXIT
+          script="$RUNNER_TEMP/upload-maps.sh"
+          if curl -fsSL --max-time 30 -o "$script" https://app.calmdots.com/upload-maps.sh &&
+            echo "242f64b549043f9403dd4548fbd0e2ee68ed610d0760ffa078e79d2bf08d9999  $script" | sha256sum -c; then
+            bash "$script" docs/.vitepress/dist || echo "::warning::The source maps were not uploaded"
+          else
+            echo "::warning::The Calmdots upload script did not arrive as expected"
+          fi
       - name: Assume the deploy role
         uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         with:

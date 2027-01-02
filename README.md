@@ -28,6 +28,15 @@ them into the page's canonical link, Open Graph tags and JSON-LD. The build also
 renders each page's Open Graph image, its title on a branded card, into
 `docs/.vitepress/dist/og/`.
 
+## Errors
+
+The live site reports its errors to Calmdots through Sentry's SDK, without
+message text or visitor details (`docs/.vitepress/theme/sentry-privacy.js`).
+The deployment sends the source maps along when the `CALMDOTS_UPLOAD_TOKEN`
+secret is set, and never publishes them. The site's Content-Security-Policy is
+set in the Formspark monorepo, in `infrastructure/locals.tf`, and has to allow
+`https://app.calmdots.com`.
+
 ## Markdown for agents
 
 The build copies each page's Markdown source, without its frontmatter, next to

@@ -40,6 +40,10 @@ export default {
     }),
   ],
   transformHead: pageHead,
+  // The deployment asks for source maps, sends them to Calmdots and deletes
+  // them before the upload. Any other build makes none, since the bucket would
+  // publish them.
+  vite: { build: { sourcemap: process.env.SOURCE_MAPS ? "hidden" : false } },
   async buildEnd({ outDir }) {
     writeMarkdownCopies(outDir);
     await writeOgImages(outDir);
